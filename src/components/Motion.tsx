@@ -220,13 +220,10 @@ export function AnimatedMetric({
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
   const prefersReduced = useReducedMotion();
-  const [display, setDisplay] = useState(prefersReduced ? value : 0);
+  const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (!inView || prefersReduced) {
-      setDisplay(value);
-      return;
-    }
+    if (!inView || prefersReduced) return;
 
     const controls = animate(0, value, {
       duration: 1.1,
@@ -239,9 +236,11 @@ export function AnimatedMetric({
     return () => controls.stop();
   }, [inView, value, prefersReduced]);
 
+  const shownValue = prefersReduced ? value : display;
+
   return (
     <span ref={ref} className="tabular-nums">
-      {display}
+      {shownValue}
       {suffix}
     </span>
   );
@@ -353,7 +352,7 @@ export function HeroCadSchematic() {
       <div className="flex items-center justify-between border-b border-hairline bg-canvas/80 px-4 py-2.5 font-mono text-[11px] text-graphite">
         <span className="flex items-center gap-2 font-medium text-charcoal">
           <span className="inline-block h-2 w-2 rounded-full bg-pine" />
-          DWG // OEM-GATE-04
+          DWG {"//"} OEM-GATE-04
         </span>
         <span className="tabular-nums text-muted">
           X:{coords.x} Y:{coords.y} MM

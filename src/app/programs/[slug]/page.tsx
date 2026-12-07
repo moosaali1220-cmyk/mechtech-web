@@ -225,7 +225,7 @@ export default async function ProgramDetailPage({ params }: PageProps) {
           <Reveal delay={0.1} className="lg:sticky lg:top-24 lg:col-span-4">
             <aside className="border border-hairline bg-paper p-6">
               <div className="border-b border-hairline pb-3 font-mono text-[11px] uppercase tracking-wider text-muted">
-                Track {track.index} // Specification Sheet
+                Track {track.index} {"//"} Specification Sheet
               </div>
 
               <dl className="mt-4 space-y-4 text-sm">

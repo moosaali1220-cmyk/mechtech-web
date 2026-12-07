@@ -29,11 +29,14 @@ const NAV_LINKS = [
 
 export default function Header() {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [programsOpen, setProgramsOpen] = useState(false);
+  const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
+  const [programsOpenPath, setProgramsOpenPath] = useState<string | null>(null);
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const mobileOpen = mobileOpenPath === pathname;
+  const programsOpen = programsOpenPath === pathname;
 
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -41,15 +44,10 @@ export default function Header() {
   });
 
   useEffect(() => {
-    setMobileOpen(false);
-    setProgramsOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        setProgramsOpen(false);
-        setMobileOpen(false);
+        setProgramsOpenPath(null);
+        setMobileOpenPath(null);
       }
     }
     window.addEventListener("keydown", onKeyDown);
@@ -58,12 +56,12 @@ export default function Header() {
 
   function openProgramsMenu() {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
-    setProgramsOpen(true);
+    setProgramsOpenPath(pathname);
   }
 
   function scheduleCloseProgramsMenu() {
     closeTimeoutRef.current = setTimeout(() => {
-      setProgramsOpen(false);
+      setProgramsOpenPath(null);
     }, 140);
   }
 
@@ -132,7 +130,7 @@ export default function Header() {
         {/* Brand Logo Lockup */}
         <Link
           href="/"
-          onClick={() => setMobileOpen(false)}
+          onClick={() => setMobileOpenPath(null)}
           className="group flex shrink-0 items-center"
           aria-label="MechTech Careers Home"
         >
@@ -217,7 +215,7 @@ export default function Header() {
                 className="relative flex h-full items-center"
                 onMouseEnter={() => {
                   setHoveredNav(link.href);
-                  setProgramsOpen(false);
+                  setProgramsOpenPath(null);
                 }}
               >
                 <Link
@@ -272,7 +270,7 @@ export default function Header() {
         <div className="flex shrink-0 items-center gap-2 md:hidden">
           <Link
             href="/contact"
-            onClick={() => setMobileOpen(false)}
+            onClick={() => setMobileOpenPath(null)}
             className="inline-flex h-10 items-center gap-1 rounded-sm bg-pine px-3 text-xs font-medium text-paper transition-colors active:bg-pine-hover"
           >
             <span>Book Call</span>
@@ -281,7 +279,9 @@ export default function Header() {
 
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={() =>
+              setMobileOpenPath((prev) => (prev === pathname ? null : pathname))
+            }
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-hairline bg-paper text-charcoal active:bg-stone"
@@ -313,7 +313,7 @@ export default function Header() {
                     <Link
                       key={track.slug}
                       href={`/programs/${track.slug}`}
-                      onClick={() => setProgramsOpen(false)}
+                      onClick={() => setProgramsOpenPath(null)}
                       className="group flex flex-col justify-between rounded-sm border border-transparent p-3.5 transition-colors hover:border-hairline hover:bg-canvas"
                     >
                       <div>
@@ -357,7 +357,7 @@ export default function Header() {
                   <div className="mt-5 space-y-2">
                     <Link
                       href="/programs"
-                      onClick={() => setProgramsOpen(false)}
+                      onClick={() => setProgramsOpenPath(null)}
                       className="flex w-full items-center justify-between border border-charcoal/20 bg-paper px-3.5 py-2 text-xs font-medium text-charcoal transition-colors hover:border-charcoal"
                     >
                       <span>View All Programs</span>
@@ -365,7 +365,7 @@ export default function Header() {
                     </Link>
                     <Link
                       href="/contact"
-                      onClick={() => setProgramsOpen(false)}
+                      onClick={() => setProgramsOpenPath(null)}
                       className="flex w-full items-center justify-between bg-pine px-3.5 py-2 text-xs font-medium text-paper transition-colors hover:bg-pine-hover"
                     >
                       <span>Book 20-Min Intro Call</span>
@@ -412,7 +412,7 @@ export default function Header() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={() => setMobileOpenPath(null)}
                       className={`flex min-h-[46px] items-center justify-between text-[15px] font-medium transition-colors ${
                         isActive
                           ? "text-pine"
@@ -436,7 +436,7 @@ export default function Header() {
                     <Link
                       key={track.slug}
                       href={`/programs/${track.slug}`}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={() => setMobileOpenPath(null)}
                       className="flex min-h-[42px] items-center gap-2.5 rounded-sm px-2 text-xs text-graphite transition-colors active:bg-canvas hover:text-pine"
                     >
                       <span className="font-mono text-[11px] font-semibold text-rust">

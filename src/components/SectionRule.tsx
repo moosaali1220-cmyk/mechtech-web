@@ -21,7 +21,7 @@ export default function SectionRule({
       <div className="flex flex-col gap-1 pb-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-wider">
           <span className="font-semibold text-rust tabular-nums">{index}</span>
-          <span className="text-hairline">//</span>
+          <span className="text-hairline">{"//"}</span>
           <span className="font-medium text-charcoal">{label}</span>
         </div>
 

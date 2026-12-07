@@ -3,6 +3,7 @@ import { DM_Sans, Instrument_Serif, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SmoothScroll from "@/components/SmoothScroll";
 import { BRAND } from "@/data/site";
 
 const dmSans = DM_Sans({
@@ -93,6 +94,7 @@ export default function RootLayout({
       className={`${dmSans.variable} ${instrumentSerif.variable} ${ibmPlexMono.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-canvas font-sans text-charcoal antialiased selection:bg-pine selection:text-paper">
+        <SmoothScroll />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

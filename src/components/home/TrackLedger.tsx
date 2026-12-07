@@ -12,7 +12,7 @@ function TrackSpecContent({ track }: { track: TrackItem }) {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4 font-mono text-xs">
         <span className="font-semibold text-rust">
-          TRACK {track.index} // {track.duration}
+          TRACK {track.index} {"//"} {track.duration}
         </span>
         <span className="text-muted">{track.format}</span>
       </div>
