@@ -1,0 +1,32 @@
+# MechTech Careers
+
+> Live small-batch and 1:1 mechanical engineering mentorship focused on automotive OEM product design, production CAD workflows, manufacturing & composites readiness, applied ASME Y14.5 GD&T, and US MS / funded research advisory.
+
+## Founder & Principal Mentor
+- **Name:** Sameer Abass
+- **Education:** M.Eng. Mechanical Engineering (University of North Texas, USA); B.E. Automobile Engineering (Anna University, India)
+- **Industry & Research Background:**
+  - VE Commercial Vehicles (Volvo Group & Eicher JV), India & onsite at Volvo Group North America (Greensboro, USA): Plastic and sheet metal component design, lightweighting, and cost reduction on Volvo & Mack trucks (2011–2016).
+  - Force Motors Ltd., Pune, India: Senior Engineering Specialist leading end-to-end vehicle systems on Project T1N (Urbania) from GA layout through CATIA release, fitment trials, and homologation (2016–2020).
+  - University of North Texas (UNT), Texas, USA: Graduate Research Assistant on federally funded NASA MUREP composites and lifecycle assessment (LCA) research (2023–2025).
+- **Selected Recognition:** Best Presentation Award (Intel Annual Review, Arizona, 2024); SPE Scholarship (2024); Don Whitehafer SPE Scholarship (2023); Outstanding Dedication & Commitment Award (Volvo Greensboro, 2015).
+
+## Core Mentorship Tracks
+- [Mechanical Product Design](/programs/mechanical-product-design): 8–10 weeks. Plastic trim, sheet metal, master sections, DFM/DFA, gap & flushness, and live OEM-style design reviews.
+- [Production CAD Modeling](/programs/cad-engineering-workflows): 6–8 weeks. Robust parametric CAD trees, surfacing, top-down assemblies, and associative drafting in CATIA V5, SolidWorks, Siemens NX, or PTC Creo.
+- [Manufacturing & Composite Readiness](/programs/manufacturing-and-materials): 6 weeks. Injection moulding, vacuum forming, FRP, composites, sheet metal forming, and VAVE lightweighting.
+- [GD&T, Validation & Release Discipline](/programs/gdt-validation-quality): 6 weeks. ASME Y14.5 / ISO 1101, 3-2-1 datum logic, 1D worst-case & RSS tolerance stack-ups, SOR, DVP, and homologation basics.
+- [US MS & Global Career Mentorship](/programs/ms-and-global-career-advisory): 4–6 private 1:1 sessions. Lab-first US university shortlisting, professor outreach for funded RA/TA positions, technical resume/SOP review, and interview preparation.
+
+## Key Pages
+- [Home](/): Overview, comparison with mass coaching platforms, interactive track explorer, and FAQs.
+- [Programs](/programs): Interactive track recommender and full catalog.
+- [Portfolio Work](/projects): Real engineering deliverables learners build and defend in interviews, plus an OEM Gate-Review Checklist.
+- [Field Notes](/notes): Technical essays by Sameer Abass on OEM CAD reviews, applied GD&T, and funded US research labs.
+- [About](/about): Complete career ledger, teaching philosophy, and verified awards.
+- [Contact](/contact): Direct 20-minute intro call booking form.
+
+## Positioning & Transparency
+- All cohorts and 1:1 mentoring sessions run live online across IST, European, Middle East, and US time zones.
+- No pre-recorded video dumps, no commission-driven overseas education agencies, and no artificial job placement guarantees.
+- Direct contact: msam.abass@gmail.com | LinkedIn: https://www.linkedin.com/company/mechtech-careers/
