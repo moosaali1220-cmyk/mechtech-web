@@ -1,15 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import sameerPhoto from "@/assets/sameer-abass.jpg";
 import { BRAND } from "@/data/site";
 import { Reveal } from "@/components/Motion";
 
 export default function PortraitCard() {
-  const [imgFailed, setImgFailed] = useState(false);
-
   return (
     <Reveal delay={0.08}>
       <aside className="relative border border-hairline bg-paper p-4 sm:p-6">
@@ -30,42 +28,14 @@ export default function PortraitCard() {
 
         {/* Portrait Frame with Tuned Headshot Crop */}
         <div className="relative mt-4 aspect-[5/4] overflow-hidden border border-hairline bg-stone/50">
-          {!imgFailed ? (
-            <Image
-              src="/images/sameer-abass.jpg"
-              alt="Sameer Abass, Founder and Principal Mentor at MechTech Careers"
-              fill
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              onError={() => setImgFailed(true)}
-              className="object-cover object-[50%_16%]"
-            />
-          ) : (
-            <div className="flex h-full w-full flex-col justify-between bg-canvas p-5 sm:p-6">
-              <div className="flex items-center justify-between font-mono text-[10px] text-muted sm:text-[11px]">
-                <span>ID {"//"} MENTOR-01</span>
-                <span>PUNE · GREENSBORO · DENTON</span>
-              </div>
-              <div className="my-auto flex items-center gap-3.5 sm:gap-4">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-charcoal bg-pine font-serif text-xl italic text-paper sm:h-16 sm:w-16 sm:text-2xl">
-                  SA
-                </div>
-                <div className="min-w-0">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-rust sm:text-[11px]">
-                    Verified Industry Practitioner
-                  </p>
-                  <p className="mt-1 text-base font-semibold text-charcoal">
-                    {BRAND.founder}
-                  </p>
-                  <p className="text-xs text-graphite">
-                    M.Eng. Mechanical Engineering (UNT)
-                  </p>
-                </div>
-              </div>
-              <div className="border-t border-hairline pt-2.5 font-mono text-[10px] text-muted">
-                VOLVO GROUP / VECV · FORCE MOTORS · NASA MUREP LAB
-              </div>
-            </div>
-          )}
+          <Image
+            src={sameerPhoto}
+            alt="Sameer Abass, Founder and Principal Mentor at MechTech Careers"
+            fill
+            unoptimized
+            sizes="(max-width: 1024px) 100vw, 40vw"
+            className="object-cover object-[50%_16%]"
+          />
         </div>
 
         {/* Credentials Summary */}

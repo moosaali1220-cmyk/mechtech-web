@@ -1,4 +1,5 @@
 import Image from "next/image";
+import officePhoto from "@/assets/mechtech-office.jpg";
 import { Reveal } from "@/components/Motion";
 
 type OfficeShowcaseProps = {
@@ -32,9 +33,10 @@ export default function OfficeShowcase({
           }`}
         >
           <Image
-            src="/images/mechtech-office.jpg"
+            src={officePhoto}
             alt="MechTech Careers and Technology Centre office workspace and consultation room"
             fill
+            unoptimized
             sizes={
               compact
                 ? "(max-width: 1024px) 100vw, 35vw"

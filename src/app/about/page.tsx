@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Award, MapPin } from "lucide-react";
+import sameerPhoto from "@/assets/sameer-abass.jpg";
 import SectionRule from "@/components/SectionRule";
 import {
   Reveal,
@@ -138,10 +139,11 @@ export default function AboutPage() {
 
                 <div className="relative mt-3.5 aspect-square overflow-hidden border border-hairline bg-stone/50 sm:aspect-[4/5]">
                   <Image
-                    src="/images/sameer-abass.jpg"
+                    src={sameerPhoto}
                     alt="Sameer Abass, Founder and Principal Mentor at MechTech Careers"
                     fill
                     priority
+                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover object-[50%_15%]"
                   />
