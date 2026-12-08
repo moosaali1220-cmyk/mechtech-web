@@ -21,6 +21,7 @@ import { CaliperScrollBar, EASE_MECHANICAL } from "@/components/Motion";
 import { BRAND, TRACKS } from "@/data/site";
 
 const NAV_LINKS = [
+  { href: "/", label: "Home", hasDropdown: false },
   { href: "/programs", label: "Programs", hasDropdown: true },
   { href: "/projects", label: "Portfolio Work", hasDropdown: false },
   { href: "/notes", label: "Field Notes", hasDropdown: false },
