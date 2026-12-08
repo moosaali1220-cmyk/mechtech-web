@@ -14,6 +14,7 @@ import { JsonLd, SITE_URL } from "@/components/JsonLd";
 import PortraitCard from "@/components/home/PortraitCard";
 import TrackLedger from "@/components/home/TrackLedger";
 import FaqSection from "@/components/home/FaqSection";
+import OfficeShowcase from "@/components/OfficeShowcase";
 import {
   BRAND,
   METRICS,
@@ -333,11 +334,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 04 // Principal Mentor */}
+      {/* 04 // Principal Mentor & Engineering Desk */}
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-22">
         <SectionRule
           index="04"
-          label="Principal Mentor"
+          label="Principal Mentor & Advisory Desk"
           rightText="Verified industry & research background"
         />
 
@@ -381,6 +382,42 @@ export default function HomePage() {
           <div className="lg:col-span-5">
             <PortraitCard />
           </div>
+        </div>
+
+        {/* Dedicated Studio & Consultation Room Showcase */}
+        <div className="mt-12 grid items-center gap-8 border-t border-hairline pt-12 lg:mt-16 lg:grid-cols-12 lg:gap-10 lg:pt-16">
+          <div className="lg:col-span-7">
+            <OfficeShowcase />
+          </div>
+
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-rust">
+              THE ADVISORY CENTRE
+            </p>
+            <h3 className="mt-2.5 text-xl font-semibold text-charcoal sm:text-2xl">
+              Built like an engineering design office, not a mass coaching hall.
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-graphite sm:text-[15px]">
+              Every live online workshop and private 1:1 roadmap call runs from
+              a quiet, focused advisory setup—with zero third-party sales reps
+              between you and your mentor.
+            </p>
+
+            <ul className="mt-5 space-y-2.5 border-t border-hairline pt-4 text-sm text-charcoal/90">
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
+                <span>Live screen-share CAD tree &amp; 2D drawing redlines</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
+                <span>Private 1:1 US MS lab &amp; career roadmap reviews</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
+                <span>Weekend &amp; evening slots across IST, EU, ME &amp; US</span>
+              </li>
+            </ul>
+          </Reveal>
         </div>
       </section>
 
