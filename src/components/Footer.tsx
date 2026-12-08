@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { BRAND, TRACKS } from "@/data/site";
 
@@ -43,9 +44,11 @@ export default function Footer() {
               className="inline-flex items-center rounded-sm border border-stone/20 bg-paper px-3.5 py-2 transition-opacity hover:opacity-95 sm:px-4 sm:py-2.5"
               aria-label="MechTech Careers Home"
             >
-              <img
+              <Image
                 src="/logo.png"
                 alt="MechTech Careers — A Launchpad for Future Professionals"
+                width={1571}
+                height={643}
                 className="h-9 w-auto max-w-[200px] select-none object-contain object-left sm:h-11 sm:max-w-[220px]"
               />
             </Link>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { BRAND } from "@/data/site";
 import { Reveal } from "@/components/Motion";
@@ -27,19 +28,21 @@ export default function PortraitCard() {
           <span className="text-pine">10+ Yrs OEM &amp; R&amp;D</span>
         </div>
 
-        {/* Portrait Frame with Graceful Fallback */}
-        <div className="mt-4 overflow-hidden border border-hairline bg-stone/50">
+        {/* Portrait Frame with Tuned Headshot Crop */}
+        <div className="relative mt-4 aspect-[5/4] overflow-hidden border border-hairline bg-stone/50">
           {!imgFailed ? (
-            <img
+            <Image
               src="/images/sameer-abass.jpg"
               alt="Sameer Abass, Founder and Principal Mentor at MechTech Careers"
+              fill
+              sizes="(max-width: 1024px) 100vw, 40vw"
               onError={() => setImgFailed(true)}
-              className="aspect-[4/3] w-full object-cover object-top"
+              className="object-cover object-[50%_16%]"
             />
           ) : (
-            <div className="flex aspect-[4/3] w-full flex-col justify-between bg-canvas p-5 sm:p-6">
+            <div className="flex h-full w-full flex-col justify-between bg-canvas p-5 sm:p-6">
               <div className="flex items-center justify-between font-mono text-[10px] text-muted sm:text-[11px]">
-                <span>ID // MENTOR-01</span>
+                <span>ID {"//"} MENTOR-01</span>
                 <span>PUNE · GREENSBORO · DENTON</span>
               </div>
               <div className="my-auto flex items-center gap-3.5 sm:gap-4">
